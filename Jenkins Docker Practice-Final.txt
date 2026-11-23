@@ -1,0 +1,139 @@
+
+Install Docker on your EC2 machine.
+-----------------------------------------------------
+1. In the ubuntu EC2 machine type following command to install Docker.
+2. sudo apt install docker.io
+3. Run following command to confirm if the Docker is intalled sccessfully.
+4. docker --version
+
+Accessing Jenkins
+-----------------------------------------------------
+Get the public IP address of the EC2 machine and access the Jenkins using the following URL
+1. http://<your_server_public_DNS>:8080 
+2. Enter username and password which you have set while installing Jenkins.
+3. Jenkins Dashboard will be available.
+
+Install Docker Pipeline Plugin
+-----------------------------------------------------
+1. In the Jenkins Dashbard, click on Manage Jenkins icon in top right corner.
+2. Click on Plugins option in System Configuration section.
+3. Click on Available Plugins option in left panel.
+4. In the serach bar, type 'Docker Pipeline'.
+5. Click on the checkbox adjacent to 'Docker Pipeline'.
+6. Click on Install button in top right.
+7. Plugin will be installed.
+
+Fork Jenkins Repository
+-----------------------------------------------------
+1. In the GitHub, fork the following repository https://github.com/mimrancomsats/django-todo-cicd.git
+
+
+Integrating Jenkins with Github using Webhook Approach
+------------------------------------------------------
+1. Go the Settings section of your forked repository.
+2. Click on Webhooks option in the left panel.
+3. Click on Add Webhook button in top right corner.
+4. In the Payload URL section, enter following URL http://<your_server_public_IPAddress>:8080/github-webhook/ 
+5. In the Content Type drop down list, select application/json option
+6. Click on Add Webhook button.
+
+
+Running Docker inside Jenkins
+-----------------------------------------------------
+1. On the Jenkins Dashboard, click on New Item
+2. Enter Item Name (Pipeline)
+3. Select Pipeline option
+4. Click on OK
+5. Enter some introductory text in the Description text area.
+6. In the Build Triggers section, select GitHub hook trigger for GITScm polling checkbox option
+7. In the Pipeline section, select Pipeline script from SCM in Definition drop down list.
+8. From the SCM drop down list select Git.
+9. Provide your Repository URL as https://github.com/<yourusername>/django-todo-cicd.git
+10. In Branch Specifier section, specify */develop
+11. In the Script Path text field, enter text Jenkinsfile
+12. Click on Save Button
+
+Trigger CI/CD Pipeline
+-----------------------------------------------------
+1. Create any new file in the master branch of the repository.
+2. This will trigger Build, Test and Deploy stages defined in the JenkinsFile.
+3. Link repository of your own project and define Build, Test and Deploy steps based on your project.
+
+Using Docker as a Build Agent
+-----------------------------------------------------
+1. On the Jenkins Dashboard, click on New Item
+2. Enter Item Name (Pipeline1)
+3. Select Pipeline option
+4. Click on OK
+5. Enter some introductory text in the Description text area.
+6. In the Build Triggers section, select GitHub hook trigger for GITScm polling checkbox option
+7. In the Pipeline section, select Pipeline script from SCM in Definition drop down list.
+8. From the SCM drop down list select Git.
+9. Provide your Repository URL as https://github.com/<yourusername>/django-todo-cicd.git
+10. In Branch Specifier section section, specify */develop
+11. In the Script Path text field, enter text Jenkinsfile11
+12. Click on Save Button
+
+Trigger CI/CD Pipeline
+-----------------------------------------------------
+1. Create any new file in the master branch of the repository.
+2. This will trigger Build, Test and Deploy stages defined in the JenkinsFile.
+3. Link repository of your own project and define Build, Test and Deploy steps based on your project.
+
+
+
+Modify the existing Jenkinsfile11 to perform the following tasks.
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Task 1 - Add Code Checkout Stage
+----------------------------------------------------------------
+Modify the existing Jenkinsfile to include an additional stage named Code Checkout with the following requirements.
+
+1. Add a Code Checkout stage before the Build stage.
+2. Configure Jenkins to retrieve source code from a specified GitHub repository and branch.
+3. Display the repository name, remote repository URL, and current Git branch during pipeline execution.
+4. Display the list of files and directories available in the Jenkins workspace after checkout.
+5. Verify the results through Jenkins Console Output.
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Task 2 - Add Pipeline Failure Handling
+----------------------------------------------------------------
+Implement and test Jenkins post-build actions for handling successful, failed, and completed pipeline executions.
+
+1. Introduce a post section at the pipeline level.
+2. Display Pipeline executed successfully when all stages complete successfully.
+3. Display Pipeline execution failed if any stage fails.
+4. Display Pipeline execution completed regardless of whether the pipeline succeeds or fails.
+5. Intentionally introduce an error in the Docker build command and observe the output. extend pipeline script with the functionality.
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Task 3 - Deploy Multiple Containers
+----------------------------------------------------------------
+Currently, the pipeline deploys one container named todo_container. Extend the Deploy stage to include the following functionality. 
+
+2. Run two containers using the same image.
+3. Assign container names todo_container1 and todo_container2.
+4. Map host ports 8000 and 8001 to container port 8000, respectively.
+5. Verify that both containers are running.
+6. Stop and remove both containers after deployment.
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Task 4 - Create and Execute a Jenkins Pipeline through GUI
+----------------------------------------------------------------
+Create, configure, and execute a Jenkins Pipeline job through the Jenkins GUI.
+
+1. Open the Jenkins dashboard and create a new job of type Pipeline.
+2. Provide an appropriate name for the pipeline job.
+3. Configure the pipeline using the Pipeline Script option under the Pipeline section.
+4. Write or paste the existing Jenkinsfile (including Code Checkout, Build, and post-build actions) into the Script editor.
+5. Save the pipeline configuration and execute the job using Build Now.
+6. Monitor the pipeline execution through Stage View and Console Output.
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Task 5 - Implement Conditional Deployment
+----------------------------------------------------------------
+Implement branch-based conditional deployment in Jenkins and verify that the Deploy stage executes only for the develop branch.
+
+1. Modify the pipeline so that the Deploy stage executes only when the Git branch is develop.
+2. Execute the pipeline from the develop branch.
+3. Execute the pipeline from another branch, such as feature.
+4. Verify that the deployment stage is skipped when the pipeline runs from the feature branch.
