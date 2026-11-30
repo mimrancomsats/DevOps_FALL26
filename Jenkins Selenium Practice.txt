@@ -1,0 +1,124 @@
+
+Install Headless Google Chrome Browser on your EC2 machine.
+-----------------------------------------------------
+1. sudo apt update
+2. wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+3. sudo apt update
+4. sudo apt install ./google-chrome-stable_current_amd64.deb
+If it generates any problem in installation then run the command given in Step 5. 
+5. sudo apt-get install -f
+6. Run following command to verify the Google Chrome installation.
+7. google-chrome –version
+   Google Chrome 158.0.8127.36
+
+Install pip - package manager for Python packages
+-----------------------------------------------------
+1. sudo apt install python3-pip
+2. pip --version
+
+
+Install Selenium for programmatic access to the Browser
+-----------------------------------------------------
+sudo apt install python3.14-venv
+python3.14 -m venv selenium-env
+source selenium-env/bin/activate
+pip install selenium
+python -c "import selenium; print(selenium.__version__)„
+
+OR
+
+sudo pip install selenium --break-system-packages
+If the above command gives an error then install selenium using the command below:
+sudo pip install selenium --break-system-packages --ignore-installed
+
+Fork Jenkins Repository
+-----------------------------------------------------
+1. In the GitHub, fork the following repository https://github.com/mimrancomsats/jenkins-selenium-testing.git
+
+
+Run Selenium Tests in your Ubuntu Machine using vanilla Python
+-----------------------------------------------------
+1. First, we will run Selenium tests on the ubuntu machine to check if Selenium and Test case is working correctly.
+2. Create a python file with the name selenium-testcase.py using following command
+   nano selenium-testcase.py
+3. Go the forked repostiory and copy the selenium test case from the python-selenium-testcase.py
+4. Paste it in selenium-testcase.py file and save it.
+5. On the command line run the following command
+   python3 selenium-testcase.py
+6. If the script runs successfully, then it will display the following output on the command line.
+Page Title: Web form
+Result: Received!
+7. If the script does not run successfully, then resolve the installation issues before proceeding to the next step.
+
+Run Selenium Tests in your Ubuntu Machine using Pytest Framework 
+-----------------------------------------------------
+1. First, make sure virtual environment is activated. If it is not activated, then activate it using the following command:
+   source selenium-env/bin/activate
+2. Install pytest framework in the ubuntu machine using the following command:
+   pip install pytest
+3. Confirm installation using the following command.
+   pytest --version
+4. Go the forked repostiory and copy the selenium test case from the pytest-selenium-testcase.py
+5. Create a local file with the same name (pytest-selenium-testcase.py), paste the script and save it.
+6. On the command line run the following command:
+   pytest -v pytest-selenium-testcase.py
+7. If the script executes successfully, then it will display following output
+===================================================== test session starts =====================================================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/ubuntu/selenium-env/bin/python3.14
+cachedir: .pytest_cache
+rootdir: /home/ubuntu
+collected 1 item                                                                                                              
+
+py-selenium-test.py::test_web_form PASSED                                                                               [100%]
+
+====================================================== 1 passed in 0.82s ======================================================
+
+
+
+
+Running Selenium Test In Jenkins
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Integrating Jenkins with Github using Webhook Approach
+------------------------------------------------------
+1. Go the Settings section of your forked repository.
+2. Click on Webhooks option in the left panel.
+3. Click on Add Webhook button in top right corner.
+4. In the Payload URL section, enter following URL http://<your_server_public_IPAddress>:8080/github-webhook/ 
+5. In the Content Type drop down list, select application/json option
+6. Click on Add Webhook button.
+
+
+Running Selenium Test suite inside Jenkins CI/CD Pipeline
+-----------------------------------------------------
+1. On the Jenkins Dashboard, click on New Item
+2. Enter Item Name (Selenium-testsuite)
+3. Select Pipeline option
+4. Click on OK
+5. Enter some introductory text in the Description text area.
+6. In the Build Triggers section, select GitHub hook trigger for GITScm polling checkbox option
+7. In the Pipeline section, select Pipeline script from SCM in Definition drop down list.
+8. From the SCM drop down list select Git.
+9. Provide your Repository URL as https://github.com/<yourusername>/jenkins-selenium-testing.git
+10. In Branch Specifier section, specify */main
+11. In the Script Path text field, enter text Jenkinsfilenoemail
+12. Click on Save Button
+
+Trigger CI/CD Pipeline
+-----------------------------------------------------
+1. Create any new file in the main branch of the repository.
+2. This will trigger all the stages defined in the Jenkinsfilenoemail.
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Task - Sending an Email to the QA Team Member(s) using Extended E-mail Notification section
+----------------------------------------------------------------
+Modify the existing Jenkinsfile to configure Jenkins to send an email notification to the QA team member(s) upon completion of the CI/CD pipeline. 
+
+1. Check the **Installed Plugins** section in Jenkins to determine whether the *Email Extension Plugin* is already installed.
+2. If the plugin is not installed, install the *Email Extension Plugin* and configure it to enable email notifications.
+3. Configure the SMTP server settings under the **Extended E-mail Notification** section in Jenkins System Configuration to enable email delivery.
+4. Modify the Jenkinsfile to include an additional stage named **Email Notification**.
+5. Configure Jenkins to send an email notification to the specified QA team member(s) upon completion of the CI/CD pipeline.
+6. Include the Jenkins job name, build number, build status, and build URL in the email subject and body.
+7. Verify successful email delivery by checking the recipient's inbox.
+8. Compare and contrast the **Extended E-mail Notification** and **E-mail Notification** sections in Jenkins, highlighting their features and differences.
