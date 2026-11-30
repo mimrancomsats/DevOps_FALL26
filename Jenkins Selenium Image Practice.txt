@@ -1,0 +1,58 @@
+
+Integrating Jenkins with Github using Webhook Approach
+------------------------------------------------------
+1. Go the Settings section of your forked repository, https://github.com/<yourusername>/jenkins-selenium-testing.git.
+2. Click on Webhooks option in the left panel.
+3. Click on Add Webhook button in top right corner.
+4. In the Payload URL section, enter following URL http://<your_server_public_IPAddress>:8080/github-webhook/ 
+5. In the Content Type drop down list, select application/json option
+6. Click on Add Webhook button.
+
+Running Selenium Test Suite inside Jenkins
+-----------------------------------------------------
+4. On the Jenkins Dashboard, click on New Item
+5. Enter Item Name (Selenium-testsuite-docker)
+6. Select Pipeline option
+7. Click on OK
+8. Enter some introductory text in the Description text area.
+9. In the Build Triggers section, select GitHub hook trigger for GITScm polling checkbox option
+10. In the Pipeline section, select Pipeline script from SCM in Definition drop down list.
+11. From the SCM drop down list select Git.
+12. Provide your Repository URL as https://github.com/<yourusername>/jenkins-selenium-testing.git
+13. In Branch Specifier section, specify */main
+14. In the Script Path text field, enter text JenkinsfileDocker
+15. Click on Save Button
+
+Trigger CI/CD Pipeline
+-----------------------------------------------------
+1. Create any new file in the master branch of the repository.
+2. This will trigger the stages defined in the JenkinsfileDocker.
+3. If the testsuite run successfully, it will display the msg Finished: SUCCESS on the console output of the Pipeline.
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Task 1 - Sending an Email to the QA Team Member(s) using Extended E-mail Notification section
+----------------------------------------------------------------
+Modify the existing Jenkinsfile to configure Jenkins to send an email notification to the QA team member(s) upon completion of the CI/CD pipeline. 
+
+1. Check the **Installed Plugins** section in Jenkins to determine whether the *Email Extension Plugin* is already installed.
+2. If the plugin is not installed, install the *Email Extension Plugin* and configure it to enable email notifications.
+3. Configure the SMTP server settings under the **Extended E-mail Notification** section in Jenkins System Configuration to enable email delivery.
+4. Modify the Jenkinsfile to include an additional stage named **Email Notification**.
+5. Configure Jenkins to send an email notification to the specified QA team member(s) upon completion of the CI/CD pipeline.
+6. Include the Jenkins job name, build number, build status, and build URL in the email subject and body.
+7. Verify successful email delivery by checking the recipient's inbox.
+8. Compare and contrast the **Extended E-mail Notification** and **E-mail Notification** sections in Jenkins, highlighting their features and differences.
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Task 2 - Implementing Docker Bind Mounts to Share Selenium Test Reports between Docker Container and Jenkins
+----------------------------------------------------------------
+Modify the existing Jenkinsfile and Docker run command to configure Docker bind mounts, enabling Selenium test execution reports generated inside the Docker container to be stored and accessed directly from the Jenkins workspace.
+
+1. Examine the existing Dockerfile and identify the directory where Pytest generates the JUnit XML test execution report. Note the report filename and its location inside the container.
+2. Modify the existing Jenkinsfile to create a directory named reports in the Jenkins workspace before running the Docker container.
+3. Configure a Docker bind mount in the docker run command to map the reports directory on the Jenkins host machine to the corresponding reports directory inside the Docker container.
+4. Execute the Selenium test suite inside the Docker container and verify that the JUnit XML report (results.xml) is generated successfully.
+5. Verify that the generated results.xml file is accessible in the reports directory of the Jenkins workspace after the Docker container terminates.
+6. Configure Jenkins to publish the generated JUnit XML report using the junit Pipeline step and verify that the test execution results are displayed on the Jenkins job dashboard.
+7. Verify that Jenkins displays the Selenium test execution statistics, including the total number of tests executed, passed tests, failed tests, and skipped tests.
+8. Modify one of the Selenium test cases to intentionally introduce a failure. Push the updated test case to GitHub and re-execute the pipeline. Verify that the JUnit XML report is still generated and published in Jenkins, even when one or more test cases fail.
